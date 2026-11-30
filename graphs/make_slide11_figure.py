@@ -1,8 +1,8 @@
 """Draw the slide-11 figure: which survey questions matter most to the Random Forest.
 
-Run from the project folder:  .venv/Scripts/python report/make_slide11_figure.py
+Run from the project folder:  .venv/Scripts/python graphs/make_slide11_figure.py
 It reads results/feature_importance.csv (made by step 7), so the numbers on the picture are always the
-real ones. It saves report/slide11_important_questions.png.
+real ones. It saves graphs/result/slide11_important_questions.png.
 """
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -10,7 +10,7 @@ from matplotlib.patches import Rectangle
 
 from make_slide9_figure import BORDER, INK, INK_2, ROOT, SURFACE, box   # same look as the other figures
 
-OUT = ROOT / "report" / "slide11_important_questions.png"
+OUT = ROOT / "graphs" / "result" / "slide11_important_questions.png"
 SCENARIO_QUESTIONS = {"q15", "q16", "q17", "q18"}    # config.SCENARIO_COLS
 ORANGE, GRAY = "#eb6834", "#a3a19a"                  # scenario = orange, as on slide 10; ratings fade to gray
 SHOWN = 10                                           # how many of the 18 questions get a bar
@@ -83,6 +83,7 @@ def main():
                 f"The 4 scenario questions hold {scenario_share:.0%} of the importance.",
                 fontsize=10.5, color=INK_2, va="center")
 
+        OUT.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(OUT, dpi=200, facecolor="white")
         plt.close(fig)
     print("saved", OUT)

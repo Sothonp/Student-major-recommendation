@@ -1,8 +1,8 @@
 """Draw the slide-9 summary figure: the headline numbers of the final exam.
 
-Run from the project folder:  .venv/Scripts/python report/make_slide9_figure.py
+Run from the project folder:  .venv/Scripts/python graphs/make_slide9_figure.py
 It reads results/test_results.csv and results/per_track.csv (made by step 6), so the numbers on the
-picture are always the real ones. It saves report/slide9_final_exam.png.
+picture are always the real ones. It saves graphs/result/slide9_final_exam.png.
 """
 from pathlib import Path
 
@@ -14,7 +14,7 @@ import pandas as pd
 from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "report" / "slide9_final_exam.png"
+OUT = ROOT / "graphs" / "result" / "slide9_final_exam.png"
 
 INK, INK_2, BORDER, SURFACE = "#0b0b0b", "#52514e", "#e1e0d9", "#fcfcfb"
 # same colors as model_comparison.png: accuracy blue, macro F1 orange, top-2 green
@@ -74,6 +74,7 @@ def main():
         ax.text(0.6, 0.56, f"{found} of its {int(software['support'])} test students were found by the model.",
                 fontsize=10.5, color=INK_2, va="center")
 
+        OUT.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(OUT, dpi=200, facecolor="white")
         plt.close(fig)
     print("saved", OUT)
