@@ -45,11 +45,12 @@ def test_importance_sums_to_one_and_is_sorted(fake_split):
 
 
 def _write_fake_results(folder):
-    models = ["Baseline", "Logistic Regression", "KNN", "Random Forest", "Soft Voting"]
+    models = ["Baseline", "Logistic Regression", "KNN", "Random Forest"]
     pd.DataFrame({"track": config.TRACKS, "students": [36, 83, 76, 62]}).to_csv(
         folder / "class_balance.csv", index=False)
-    cv = pd.DataFrame({"accuracy_mean": 0.8, "macro_f1_mean": [0.2, 0.8, 0.7, 0.8, 0.8],
-                       "macro_f1_std": 0.03, "top2_mean": 0.9}, index=models)
+    cv = pd.DataFrame({"accuracy_mean": 0.8, "accuracy_std": 0.03,
+                       "macro_f1_mean": [0.2, 0.8, 0.7, 0.8], "macro_f1_std": 0.03,
+                       "top2_mean": 0.9, "top2_std": 0.02}, index=models)
     cv.index.name = "model"
     cv.to_csv(folder / "cv_results.csv")
     pd.DataFrame(np.eye(4, dtype=int) * 10, index=config.TRACKS, columns=config.TRACKS).to_csv(

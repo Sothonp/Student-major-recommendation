@@ -1,7 +1,7 @@
-"""Step 9: the web app. A student answers 18 questions and sees 2 suggested IT tracks.
+"""Step 9: the web app. A student answers 18 questions and gets 2 suggested IT tracks.
 
 Owner: Sothon. Run it with:  python app/app.py   then open http://127.0.0.1:5000
-Nothing a student types is stored. The model must be trained first (step 5).
+Nothing a student types is stored. Train the model first (step 5).
 """
 import sys
 from pathlib import Path
@@ -18,7 +18,7 @@ _loaded = {}   # model files already read, keyed by the models folder
 
 
 def _artifacts():
-    """Load the model on first use. Until step 5 has run this raises, and nothing is cached."""
+    """Load the model the first time it is needed. Before step 5 has run this raises, and nothing is cached."""
     key = str(config.MODELS_DIR)
     if key not in _loaded:
         _loaded[key] = load_artifacts()
@@ -26,7 +26,7 @@ def _artifacts():
 
 
 def _form_page(answers, errors):
-    """The questionnaire page, keeping earlier answers and showing any error messages."""
+    """The questionnaire page. Keeps earlier answers and shows any error messages."""
     def question(q):
         label = config.RATING_LABELS[q]
         return {"id": q, "n": q[1:], "text": label[0].upper() + label[1:]}
@@ -47,8 +47,8 @@ def _form_page(answers, errors):
 def validate_answers(form):
     """Check the submitted form. Returns (clean_answers, error_messages).
 
-    Ratings must be exactly the text "1" to "5" (so "4.5", "abc" and "" are rejected);
-    scenario answers must be one of the listed options.
+    Ratings must be exactly the text "1" to "5" (so "4.5", "abc" and "" are rejected).
+    Scenario answers must be one of the listed options.
     """
     answers, errors = {}, []
     for q in config.RATING_COLS:

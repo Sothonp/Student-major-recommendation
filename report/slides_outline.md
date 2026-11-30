@@ -9,12 +9,12 @@ Sections required by the professor: Introduction, Objectives, Methods, Experimen
 |---|---|---|---|---|---|
 | 1 | Title | Project name, course, team, advisor | — | Sonika | 0:15 |
 | 2 | **Introduction** | Cambodia needs IT specialists; students choose with little guidance; gap: no model recommends a major *within IT* | — | Sonika | 1:15 |
-| 3 | **Objectives** | Main goal and the 5 objectives (survey, key questions, scores, compare 4 models, web app) | — | Sonika | 0:45 |
+| 3 | **Objectives** | Main goal and the 5 objectives (survey, key questions, scores, compare 3 models, web app) | — | Sonika | 0:45 |
 | 4 | **Methods: data** | Our Google Form: 18 questions + major; 320 responses → 257 usable; 4 tracks; stratified 205 / 52 split | `class_balance.png` | Sonika | 1:30 |
 | 5 | **Methods: features** | 14 ratings, 26 scenario columns, 3 scores (formulas); standardizing inside the pipeline (no leakage) | formulas | Thailong | 1:15 |
-| 6 | **Methods: models and tuning** | Baseline + LR, KNN, RF, soft voting; settings searched; grid search with 5-fold CV | grid table | Thailong | 1:30 |
+| 6 | **Methods: models and tuning** | Baseline + LR, KNN, RF; settings searched; grid search with 5-fold CV | grid table | Thailong | 1:30 |
 | 7 | **Experiments: protocol** | Metrics (accuracy, macro F1, top-2); selection rule; final exam once; ablation | small diagram | Sothon | 1:15 |
-| 8 | **Results: model comparison** | All four ≈ 0.91 macro F1 vs baseline 0.12; tied → Logistic Regression | `model_comparison.png` | Sothon | 1:15 |
+| 8 | **Results: model comparison** | All three ≈ 0.91 macro F1 vs baseline 0.12; tied → Logistic Regression | `model_comparison.png` | Sothon | 1:15 |
 | 9 | **Results: final exam** | 86.5% accuracy (interval 76.9–96.2%), 85.2% macro F1, 90.4% top-2; baseline 32.7% | `confusion_matrix.png`, `per_track_scores.png` | Sothon | 1:30 |
 | 10 | **Results: what helps** | Ablation: scenarios +6 points; scores not clearly | `ablation.png` | Rachana | 1:15 |
 | 11 | **Results: which questions matter** | Correlation heatmap and importance (q18, q15, q17 on top) | `correlation_heatmap.png`, `feature_importance.png` | Rachana | 1:15 |

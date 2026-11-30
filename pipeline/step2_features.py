@@ -1,8 +1,8 @@
-"""Step 2: features. Build the 3 interest scores and the preprocessing pipeline.
+"""Step 2: features. Make the 3 scores and build the preprocessing pipeline.
 
 Owner: Thailong (Sothon co-owns build_preprocessor, where data leakage matters).
-The preprocessor takes the 18 raw answers q1..q18, so every model sees the same input
-and the app can explain the 18 questions directly.
+The preprocessor takes the 18 raw answers (q1..q18), so every model gets the same input
+and the app can explain the questions directly.
 """
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
@@ -14,9 +14,9 @@ SCORE_COLS = ["build_vs_protect", "data_score", "infra_score"]
 
 
 def add_interest_scores(X):
-    """Return a copy of X with 3 combined scores added.
+    """Return a copy of X with 3 score columns added.
 
-    - build_vs_protect = mean(q7, q12) - q4   (software building vs. cybersecurity)
+    - build_vs_protect = mean(q7, q12) - q4   (building software vs cybersecurity)
     - data_score       = mean(q3, q11)        (data and patterns)
     - infra_score      = mean(q5, q6, q13)    (networks, servers, systems)
     """
@@ -28,14 +28,14 @@ def add_interest_scores(X):
 
 
 def build_preprocessor(feature_set="all"):
-    """Build the preprocessing pipeline for one group of features.
+    """Build the preprocessing for one group of features.
 
     feature_set is one of config.FEATURE_SETS:
       "ratings" (14), "ratings+scores" (17), "ratings+scenarios" (40), "all" (43).
 
-    The scaler lives inside this pipeline, so inside cross-validation it is fitted
-    on the training folds only (no data leakage). Scenario answers become 0/1 columns;
-    an answer that was never seen in training is ignored instead of crashing.
+    The scaler is inside the pipeline, so in cross-validation it only learns from the
+    training folds (no data leakage). Scenario answers become 0/1 columns, and an
+    answer not seen in training is ignored instead of crashing.
     """
     if feature_set not in config.FEATURE_SETS:
         raise ValueError(f"feature_set must be one of {config.FEATURE_SETS}, got {feature_set!r}")

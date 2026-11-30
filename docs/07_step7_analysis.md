@@ -30,7 +30,7 @@ It shows **which questions separate the four tracks** and draws the seven figure
 | File | Shows |
 |---|---|
 | `class_balance.png` | students per track (Cybersecurity is the smallest, 36) |
-| `model_comparison.png` | average macro F1 of each model, with the spread as error bars |
+| `model_comparison.png` | grouped bars: accuracy, macro F1 and top-2 of each model and the baseline (5-fold average, whiskers = one standard deviation) |
 | `confusion_matrix.png` | real track vs predicted track on the 52 test students |
 | `correlation_heatmap.png` | which answers go with which track |
 | `feature_importance.png` | which questions the Random Forest relies on |

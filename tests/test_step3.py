@@ -54,8 +54,8 @@ def test_feature_set_reaches_the_preprocessor(fake_split):
 
 
 def test_baseline_top2_is_the_share_of_the_two_most_common_tracks(fake_split):
-    # Review fix: a "most common track" baseline must give real probabilities (the class shares),
-    # otherwise its top-2 score is decided by column order and means nothing.
+    # the baseline must give real probabilities (the class shares), otherwise its top-2
+    # score depends on column order and means nothing
     import numpy as np
     from sklearn.metrics import top_k_accuracy_score
 

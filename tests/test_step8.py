@@ -93,7 +93,7 @@ def _rating_reasons(model, background, answers):
 
 
 def test_low_ratings_are_worded_with_only(fitted_model, background):
-    # Review fix: "You rated software 1 out of 5" under "Why this track" reads like a contradiction
+    # "You rated software 1 out of 5" under "Why this track" reads like a contradiction, so low ratings use "only"
     rating_reasons = _rating_reasons(fitted_model, background, _extreme(1))
     assert rating_reasons                                   # an all-ones student gets rating reasons
     assert all("only 1 out of 5" in r for r in rating_reasons)

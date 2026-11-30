@@ -1,7 +1,6 @@
 """Shared test fixtures.
 
-Everything here is FAKE data made for tests only. It is never used for results.
-Fixtures are added task by task; each one is built from the real pipeline functions.
+All the data here is fake and only used in tests, never for results.
 """
 import numpy as np
 import pandas as pd
@@ -9,11 +8,11 @@ import pytest
 
 
 def make_fake_responses(n_per_track=40, n_aux=30, seed=0):
-    """Fake survey rows with columns q1..q19 and a planted signal.
+    """Fake survey rows with columns q1..q19 and a built-in pattern.
 
     - Each track has its own typical ratings (for example Cybersecurity rows rate q4 high).
     - Scenario answers match the track 70% of the time.
-    - n_aux rows have a CS or ICT major (these get set aside by map_to_tracks).
+    - n_aux rows have a CS or ICT major (map_to_tracks drops these).
     """
     from pipeline import config
 
@@ -88,7 +87,7 @@ def fake_split(fake_labeled):
 
 @pytest.fixture
 def fake_xlsx_path(tmp_path, fake_raw):
-    """A fake survey spreadsheet in the same shape as the real Google Form export."""
+    """A fake spreadsheet shaped like the real Google Form export."""
     sheet = fake_raw.copy()
     sheet.columns = [f"Question {i} with a long header" for i in range(1, 20)]
     sheet.insert(0, "Timestamp", 46336.6)

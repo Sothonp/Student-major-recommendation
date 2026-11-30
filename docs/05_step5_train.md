@@ -16,7 +16,7 @@ later steps and the app need.
   1. ignore the baseline;
   2. find the model with the highest average macro F1;
   3. any model within one standard deviation of it counts as **tied**;
-  4. among the tied models choose the simplest: Logistic Regression < KNN < Random Forest < Soft Voting.
+  4. among the tied models choose the simplest: Logistic Regression < KNN < Random Forest.
 - **`main()`** runs everything and saves: `results/cv_results.csv`, `results/tuned_params.json`,
   `models/winner_train_only.joblib` (for the final exam), `models/best_model.joblib` (refit on all
   257 students, used by the app), `models/shap_background.joblib` and `models/model_info.json`.
@@ -29,16 +29,12 @@ later steps and the app need.
 | Logistic Regression | 0.907 | 0.910 ± 0.028 | 0.966 |
 | KNN | 0.907 | 0.912 ± 0.038 | 0.966 |
 | Random Forest | 0.902 | 0.905 ± 0.034 | 0.951 |
-| Soft Voting | 0.902 | 0.905 ± 0.034 | 0.966 |
 
-KNN has the highest average (0.912, spread 0.038), so any model above 0.874 is tied. All four are, so the
+KNN has the highest average (0.912, spread 0.038), so any model above 0.874 is tied. All three are, so the
 simplest, **Logistic Regression**, wins.
 
-Two things to know about this table:
-- **Random Forest and Soft Voting have identical accuracy and macro F1.** We checked: on all 205 practice students the
-  voting team chooses the same track as Random Forest (Logistic Regression and KNN differ from it on only 1 student). Their
-  top-2 scores differ, because their probabilities are not the same.
-- **The baseline's top-2 (0.620) means "always suggest the two most common tracks"** (Data Science / AI and Networking).
+One thing to know about this table: **the baseline's top-2 (0.620) means "always suggest the two most common
+tracks"** (Data Science / AI and Networking).
 
 ## Five likely questions
 
@@ -60,7 +56,7 @@ Training now prints how the winner was chosen. The last lines of a real run are:
 ```
 Best average macro F1: KNN (0.912 +/- 0.038).
 Cut-off for 'tied': 0.874 (the best score minus its standard deviation).
-Tied models (simplest first): Logistic Regression, KNN, Random Forest, Soft Voting.
+Tied models (simplest first): Logistic Regression, KNN, Random Forest.
 Winner: Logistic Regression  (trained on 205 students, app model refit on 257)
 ```
 

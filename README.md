@@ -4,7 +4,7 @@ A machine-learning project (ITM-360, Group 7, American University of Phnom Penh)
 2 IT tracks that fit an AUPP student best (Software Development, Data Science / AI, Cybersecurity,
 Networking) from their interests, and explains why.
 
-It is trained on a Google Form survey of 257 AUPP IT students. Four models are compared with
+It is trained on a Google Form survey of 257 AUPP IT students. Three models and a baseline are compared with
 stratified 5-fold cross-validation; the winner is evaluated once on 52 hidden students
 (86.5% accuracy, 85.2% macro F1, 90.4% top-2 accuracy) and served by a small Flask web app with
 SHAP-based reasons.

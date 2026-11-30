@@ -1,7 +1,7 @@
-"""Step 3: create the models (not yet tuned).
+"""Step 3: create the models (not tuned yet).
 
-Owner: Sothon. Each model is one scikit-learn Pipeline: first the preprocessing from
-step 2 ("prep"), then the classifier ("clf"). The tuning grids in config use "clf__".
+Owner: Sothon. Each model is a scikit-learn Pipeline: the step 2 preprocessing ("prep"),
+then the classifier ("clf"). The tuning grids in config use the clf__ prefix.
 """
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
@@ -14,19 +14,18 @@ from pipeline.step2_features import build_preprocessor
 
 
 def build_candidates(feature_set="all"):
-    """Return the baseline and the 3 untuned models, in this order.
+    """Return the baseline and the 3 untuned models.
 
-    - Baseline: always answers the most common track (a floor the real models must beat)
+    - Baseline: always predicts the most common track (the score the models must beat)
     - Logistic Regression and Random Forest use balanced class weights, so the small
-      Cybersecurity group is not ignored. KNN has no class weights.
+    Cybersecurity group is not ignored. KNN has no class weights.
 
-    feature_set picks which question groups the models may use (see step 2); the
-    ablation experiment in step 6 uses the non-default groups.
+    feature_set chooses which question groups are used (see step 2). The ablation in
+    step 6 uses the other groups.
     """
     classifiers = {
-        # "prior" always answers the most common track, like "most_frequent", but also reports each
-        # track's share as its probability. That makes the baseline's top-2 score meaningful:
-        # it means "always suggest the two most common tracks".
+        # "prior" also predicts the most common track, but gives each track's share as a
+        # probability, so the baseline's top-2 means the two most common tracks
         "Baseline": DummyClassifier(strategy="prior"),
         "Logistic Regression": LogisticRegression(class_weight="balanced", max_iter=2000),
         "KNN": KNeighborsClassifier(),

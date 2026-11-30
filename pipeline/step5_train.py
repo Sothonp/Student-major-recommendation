@@ -1,4 +1,4 @@
-"""Step 5: train. Compare all models, pick the winner, save everything the later steps need.
+"""Step 5: train. Compare the models, pick the winner and save what later steps need.
 
 Owner: Sothon. Run it with:  python -m pipeline.step5_train
 """
@@ -25,16 +25,13 @@ from pipeline.step4_tuning import tune_candidates
 def cross_validate_models(models, X_train, y_train):
     """Score every model with 5-fold cross-validation on the training students.
 
-    Returns one row per model with the mean and standard deviation (across the 5 folds)
-    of accuracy, macro F1 and top-2 accuracy. The standard deviation is the sample
-    standard deviation (ddof=1).
+    Returns one row per model: the mean and standard deviation (over the 5 folds) of
+    accuracy, macro F1 and top-2 accuracy. The standard deviation uses ddof=1.
     """
     folds = StratifiedKFold(n_splits=config.N_FOLDS, shuffle=True, random_state=config.SEED)
     scoring = {
         "accuracy": "accuracy",
         "macro_f1": "f1_macro",
-        # top-2: right if the real track is one of the model's two best guesses;
-        # listing the labels keeps it working even if a fold lacks a track
         "top2": make_scorer(
             top_k_accuracy_score,
             response_method="predict_proba",
@@ -57,11 +54,11 @@ def cross_validate_models(models, X_train, y_train):
 
 
 def _tie_group(cv_table):
-    """Find the best model and every model that is tied with it.
+    """Find the best model and all the models tied with it.
 
-    Returns (best, cutoff, tied): the model with the highest mean macro F1, the score a
-    model must reach to count as tied (best score minus the best model's standard
-    deviation), and the tied models listed simplest first.
+    Returns (best, cutoff, tied): the model with the highest mean macro F1, the cut-off
+    score (best score minus the best model's standard deviation), and the tied models,
+    simplest first.
     """
     real = cv_table.drop(index="Baseline", errors="ignore")
     unknown = [name for name in real.index if name not in config.MODEL_SIMPLICITY]
@@ -78,20 +75,19 @@ def _tie_group(cv_table):
 
 
 def select_best_model(cv_table):
-    """Pick the winner by macro F1, preferring the simpler model when scores are close.
+    """Pick the winner by macro F1, and take the simpler model when scores are close.
 
     1. Ignore the baseline.
     2. The best model has the highest mean macro F1.
-    3. Any model within one standard deviation of the best (using the best model's
-       standard deviation) counts as tied with it.
+    3. Models within one standard deviation of the best (the best model's SD) are tied.
     4. Among the tied models, take the simplest:
-       Logistic Regression < KNN < Random Forest < Soft Voting.
+       Logistic Regression < KNN < Random Forest.
     """
     return _tie_group(cv_table)[2][0]
 
 
 def main():
-    """Run steps 1-4, compare the models, choose the winner and save the results."""
+    """Run steps 1-4, compare the models, pick the winner and save everything."""
     data = map_to_tracks(clean_responses(load_responses(config.DATA_PATH), verbose=True))
     X_train, X_test, y_train, y_test = split_train_test(data)
 
@@ -104,11 +100,11 @@ def main():
     cv_table = cross_validate_models(models, X_train, y_train)
     winner = select_best_model(cv_table)
 
-    # the app uses the winner refitted on ALL students (train + test), after evaluation is done
+    # the app uses the winner refit on all students (train + test), after the evaluation is done
     X_all = pd.concat([X_train, X_test])
     y_all = pd.concat([y_train, y_test])
     final_model = clone(models[winner]).fit(X_all, y_all)
-    # a sample of past students: SHAP uses it as "the average student"
+    # 50 training students, SHAP uses them as the "average student"
     background = X_train.sample(n=min(50, len(X_train)), random_state=config.SEED)
 
     config.MODELS_DIR.mkdir(parents=True, exist_ok=True)
