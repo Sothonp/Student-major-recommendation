@@ -1,6 +1,6 @@
 # AUPP IT Track Recommender
 
-A machine-learning project (ITM-360, Group 7, American University of Phnom Penh) that suggests the
+A machine-learning project (ITM-390, Group 7, American University of Phnom Penh) that suggests the
 2 IT tracks that fit an AUPP student best (Software Development, Data Science / AI, Cybersecurity,
 Networking) from their interests, and explains why.
 
@@ -11,9 +11,8 @@ SHAP-based reasons.
 
 ## Run it
 
-You need Python 3.14 (the versions in `requirements.txt` are pinned for it) and the survey spreadsheet.
-The spreadsheet holds student answers, so it is not in this repository: ask the team for it and put it at
-`data/Student Major Recommendation (Responses).xlsx`. The `models/` folder is also not in the repository;
+You need Python 3.14 (the versions in `requirements.txt` are pinned for it). The survey spreadsheet is in
+`data/Student Major Recommendation (Responses).xlsx`. The `models/` folder is not in the repository;
 step 5 creates it.
 
 **Windows**

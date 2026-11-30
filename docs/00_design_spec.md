@@ -1,6 +1,6 @@
 # 00 — Design Spec: AUPP IT Track Recommender
 
-Course: ITM-360 Machine Learning, American University of Phnom Penh (Group 7)
+Course: ITM-390 Machine Learning, American University of Phnom Penh (Group 7)
 Advisor: Dr. Kuntha Pin
 Spec date: 2026-11-10
 Submission deadline: 2026-11-30 (report, slides, code). Presentations: Dec 1 / Dec 3 / Dec 8 (team leader registers a slot).
@@ -284,7 +284,7 @@ Totals: Sothon 9, Thailong 6, Sonika 4, Rachana 2.
 - One branch per member (for example `sonika/step1-preprocessing`).
 - Commits carry the name of whoever actually wrote or changed the code. Where the leader writes code for a step owned by Sonika or Rachana, it is committed under the leader's name with a message such as "Step 1 preprocessing (Sonika's step, written by Sothon, pending her review)".
 - Once a member has reviewed their step, they make their own real changes and commit them under their own name. Each owner makes **one real change** to their file and can explain it (examples: a new data check, an extra score, a different grid range, a different chart).
-- Raw survey data and saved models are never committed (`.gitignore`).
+- Saved models are never committed (`.gitignore`).
 
 ---
 
