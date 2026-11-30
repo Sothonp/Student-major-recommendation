@@ -54,7 +54,7 @@
 **Files:** Create `pipeline/config.py`, `pipeline/step1_preprocessing.py`, `tests/conftest.py`, `tests/test_config.py`, `tests/test_step1.py`.
 
 **Interfaces:**
-- Produces `config` constants: `SEED, TEST_SIZE, N_FOLDS, TOP_K, PROJECT_ROOT, DATA_PATH, MODELS_DIR, RESULTS_DIR, TRACKS, MAJOR_TO_TRACK, EXCLUDED_MAJORS, RATING_COLS (q1–q14), SCENARIO_COLS (q15–q18), QUESTION_COLS (q1–q18), LABEL_COL ("q19"), RATING_LABELS (spec §3), SCENARIO_QUESTIONS, SCENARIO_OPTIONS (8/5/5/8 options, wording copied from the Form), SCENARIO_LABELS (short phrases: "the semester project question", "the dataset question", "the network failure question", "the team responsibility question"), FEATURE_SETS = ("ratings","ratings+scores","ratings+scenarios","all"), PARAM_GRIDS (spec §7, keys prefixed `clf__`), MODEL_SIMPLICITY = ["Logistic Regression","KNN","Random Forest","Soft Voting"]`.
+- Produces `config` constants: `SEED, TEST_SIZE, N_FOLDS, TOP_K, PROJECT_ROOT, DATA_PATH, MODELS_DIR, RESULTS_DIR, TRACKS, MAJOR_TO_TRACK, EXCLUDED_MAJORS, RATING_COLS (q1–q14), SCENARIO_COLS (q15–q18), QUESTION_COLS (q1–q18), LABEL_COL ("q19"), RATING_LABELS (spec §3), SCENARIO_QUESTIONS, SCENARIO_OPTIONS (8/5/5/8 options, wording copied from the Form), SCENARIO_LABELS (short phrases: "the semester project question", "the dataset question", "the network failure question", "the team responsibility question"), FEATURE_SETS = ("ratings","ratings+scores","ratings+scenarios","all"), PARAM_GRIDS (spec §7, keys prefixed `clf__`), MODEL_SIMPLICITY = ["Logistic Regression","KNN","Random Forest"]`.
 - Produces step1 functions:
   - `load_responses(path: Path | str) -> pd.DataFrame` (columns `q1`–`q19`, timestamp dropped; rename by **position**)
   - `clean_responses(df) -> pd.DataFrame`
@@ -164,13 +164,13 @@ def test_invalid_feature_set():
 
 **Interfaces:**
 - Consumes: `build_candidates`, `config.PARAM_GRIDS, N_FOLDS, SEED`.
-- Produces: `tune_candidates(candidates: dict[str, Pipeline], X_train, y_train, param_grids: dict | None = None) -> dict[str, dict]` (`param_grids=None` uses `config.PARAM_GRIDS`; the optional argument lets tests use tiny grids). Returns keys in order `"Logistic Regression"`, `"KNN"`, `"Random Forest"`, `"Soft Voting"`; each value `{"estimator": fitted model, "best_params": dict, "cv_macro_f1": float}`. For `"Soft Voting"`: `best_params = {}`, `cv_macro_f1 = None`.
+- Produces: `tune_candidates(candidates: dict[str, Pipeline], X_train, y_train, param_grids: dict | None = None) -> dict[str, dict]` (`param_grids=None` uses `config.PARAM_GRIDS`; the optional argument lets tests use tiny grids). Returns keys in order `"Logistic Regression"`, `"KNN"`, `"Random Forest"`; each value `{"estimator": fitted model, "best_params": dict, "cv_macro_f1": float}`.
 - `candidates` passed in contains only the 3 single models (no Baseline).
 
 - [ ] **Step 1: Write failing tests** (use tiny grids, e.g. LR `{"clf__C":[0.1,1]}`, KNN `{"clf__n_neighbors":[3,5]}`, RF `{"clf__n_estimators":[20], "clf__max_depth":[3,None]}`):
-  `test_tune_returns_four_entries_in_order`; `test_best_params_come_from_grid`; `test_cv_macro_f1_between_0_and_1` (single models only); `test_soft_voting_probabilities` (`predict_proba(X_test)` has 4 columns and rows sum to 1 within 1e-9); `test_estimators_are_fitted` (every `estimator.predict(X_test)` runs).
+  `test_tune_returns_three_entries_in_order`; `test_best_params_come_from_grid`; `test_cv_macro_f1_between_0_and_1`; `test_estimators_are_fitted` (every `estimator.predict(X_test)` runs).
 - [ ] **Step 2:** Run `pytest tests/test_step4.py -v` → FAIL.
-- [ ] **Step 3:** Implement: one `GridSearchCV(pipeline, grid, scoring="f1_macro", cv=StratifiedKFold(5, shuffle=True, random_state=42))` per model, `refit=True`; the ensemble is `VotingClassifier([(name, tuned.best_estimator_), …], voting="soft")` fitted on `X_train, y_train`.
+- [ ] **Step 3:** Implement: one `GridSearchCV(pipeline, grid, scoring="f1_macro", cv=StratifiedKFold(5, shuffle=True, random_state=42))` per model, `refit=True`.
 - [ ] **Step 4:** Run tests → PASS.
 - [ ] **Step 5:** Commit on `thailong/step4-tuning`; merge.
 
@@ -185,7 +185,7 @@ def test_invalid_feature_set():
 - Produces:
   - `cross_validate_models(models: dict[str, BaseEstimator], X_train, y_train) -> pd.DataFrame` — index = model name; columns `accuracy_mean, accuracy_std, macro_f1_mean, macro_f1_std, top2_mean, top2_std`; 5-fold stratified CV; top-2 scorer built from `top_k_accuracy_score(k=2, labels=config.TRACKS)` with `response_method="predict_proba"`.
   - `select_best_model(cv_table: pd.DataFrame) -> str` — spec §8 rule. Row `"Baseline"` is ignored. Highest `macro_f1_mean` is the best; models with `macro_f1_mean >= best_mean − best_std` are tied; return the tied model first in `config.MODEL_SIMPLICITY`.
-  - `main() -> None` — loads `config.DATA_PATH`, runs steps 1–4, builds the CV table over Baseline + the 4 tuned models, selects the winner, writes: `results/cv_results.csv`, `results/tuned_params.json` ({model: best_params}), `models/winner_train_only.joblib` (winner fitted on train), `models/best_model.joblib` (clone of winner refit on all 257 rows), `models/shap_background.joblib` (50 random rows of `X_train`, seed 42), `models/model_info.json` (`winner`, `n_train`, `n_total`, the winner's CV row, `tuned_params`).
+  - `main() -> None` — loads `config.DATA_PATH`, runs steps 1–4, builds the CV table over Baseline + the 3 tuned models, selects the winner, writes: `results/cv_results.csv`, `results/tuned_params.json` ({model: best_params}), `models/winner_train_only.joblib` (winner fitted on train), `models/best_model.joblib` (clone of winner refit on all 257 rows), `models/shap_background.joblib` (50 random rows of `X_train`, seed 42), `models/model_info.json` (`winner`, `n_train`, `n_total`, the winner's CV row, `tuned_params`).
 
 - [ ] **Step 1: Write failing tests**
 
@@ -198,7 +198,7 @@ def test_cross_validate_models_columns_and_ranges(fake_split):  # 6 columns, val
 def test_cross_validate_models_rare_class():        # data where the rarest track has exactly 5 rows -> runs without error
 def test_main_writes_all_artifacts(tmp_path, monkeypatch):
     # fake xlsx in tmp_path; monkeypatch config.DATA_PATH/MODELS_DIR/RESULTS_DIR and config.PARAM_GRIDS (tiny)
-    # assert the 6 output files exist, model_info["winner"] in MODEL_SIMPLICITY, cv_results.csv has 5 rows,
+    # assert the 6 output files exist, model_info["winner"] in MODEL_SIMPLICITY, cv_results.csv has 4 rows,
     # best_model.joblib loads and predict_proba has 4 columns
 ```
 
@@ -266,9 +266,9 @@ def test_run_ablation_grid():                                           # 12 row
 - [ ] **Step 1:** Run the full test suite: `.venv/Scripts/python -m pytest -v` → all pass.
 - [ ] **Step 2:** `.venv/Scripts/python -m pipeline.step5_train`, then `-m pipeline.step6_evaluate`, then `-m pipeline.step7_analysis`. Each must exit 0 and create its files (list them with `ls results results/figures models`).
 - [ ] **Step 3: Verify the spec's checks** and report each as pass/fail with the evidence:
-  1. `results/cv_results.csv` has 5 rows; the Baseline's `macro_f1_mean` is below every real model's.
+  1. `results/cv_results.csv` has 4 rows; the Baseline's `macro_f1_mean` is below every real model's.
   2. `grep -n "X_test" pipeline/step3_models.py pipeline/step4_tuning.py pipeline/step5_train.py` shows `X_test` used only to build the final all-257 refit in `main()`.
-  3. `models/model_info.json` shows `n_train = 205`, `n_total = 257`, and a `winner` from the 4 models.
+  3. `models/model_info.json` shows `n_train = 205`, `n_total = 257`, and a `winner` from the 3 models.
   4. `results/test_results.csv` has `model` and `baseline` rows and a CI; `results/confusion_matrix.csv` sums to 52.
   5. `results/ablation.csv` has 12 rows.
   6. `results/figures/` has 6 non-empty PNGs.
