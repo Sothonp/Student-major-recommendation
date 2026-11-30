@@ -32,6 +32,9 @@ git commit -m "step7: add per-track F1 chart (Rachana)"
 git push -u origin yourname/what-you-changed
 ```
 
+On a Mac or Linux laptop, use `python3 -m venv .venv` and `source .venv/bin/activate`, then write `python` where the
+commands above say `.venv\Scripts\python` (see `01_overview_and_how_to_run.md`).
+
 Then open a pull request on GitHub. Sothon (the repository owner) must first add each member as a collaborator
 (Settings → Collaborators). In the pull request, write in one or two sentences what you changed and why.
 

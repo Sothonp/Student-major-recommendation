@@ -11,10 +11,16 @@ SHAP-based reasons.
 
 ## Run it
 
+You need Python 3.14 (the versions in `requirements.txt` are pinned for it) and the survey spreadsheet.
+The spreadsheet holds student answers, so it is not in this repository: ask the team for it and put it at
+`data/Student Major Recommendation (Responses).xlsx`. The `models/` folder is also not in the repository;
+step 5 creates it.
+
+**Windows**
+
 ```
 py -3.14 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-# put the survey at data\Student Major Recommendation (Responses).xlsx  (not in this repository)
 
 .venv\Scripts\python -m pipeline.step5_train       # tune, compare, pick the winner, save models
 .venv\Scripts\python -m pipeline.step6_evaluate    # final exam + ablation
@@ -22,6 +28,24 @@ py -3.14 -m venv .venv
 .venv\Scripts\python app\app.py                    # web app: http://127.0.0.1:5000
 .venv\Scripts\python -m pytest                     # automatic checks
 ```
+
+**Mac / Linux** (the folder is `bin`, not `Scripts`, and paths use `/`)
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+python -m pipeline.step5_train       # tune, compare, pick the winner, save models
+python -m pipeline.step6_evaluate    # final exam + ablation
+python -m pipeline.step7_analysis    # correlation, importance, figures
+python app/app.py                    # web app: http://127.0.0.1:5000
+python -m pytest                     # automatic checks
+```
+
+Run every command from the project folder. Never copy a `.venv` folder to another laptop; make a new one there.
+To skip training on another laptop, copy the whole project folder (without `.venv`), including `data/` and `models/`,
+then create the environment as above and start the web app.
 
 ## Folders
 
