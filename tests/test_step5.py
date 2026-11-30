@@ -26,19 +26,19 @@ def _table(rows):
 
 def test_select_best_model_clear_winner():
     table = _table({"Logistic Regression": (0.70, 0.02), "KNN": (0.65, 0.02),
-                    "Random Forest": (0.90, 0.02), "Soft Voting": (0.80, 0.02)})
+                    "Random Forest": (0.90, 0.02)})
     assert select_best_model(table) == "Random Forest"
 
 
 def test_select_best_model_prefers_simpler_within_one_std():
     table = _table({"Logistic Regression": (0.77, 0.03), "KNN": (0.60, 0.03),
-                    "Random Forest": (0.80, 0.04), "Soft Voting": (0.75, 0.03)})
+                    "Random Forest": (0.80, 0.04)})
     assert select_best_model(table) == "Logistic Regression"
 
 
 def test_select_best_model_tie_picks_the_first_simplest():
     table = _table({"Logistic Regression": (0.70, 0.03), "KNN": (0.82, 0.03),
-                    "Random Forest": (0.83, 0.03), "Soft Voting": (0.79, 0.03)})
+                    "Random Forest": (0.83, 0.03)})
     assert select_best_model(table) == "KNN"   # KNN and Random Forest tie; Logistic Regression is out
 
 
@@ -100,7 +100,7 @@ def test_main_results_are_consistent(trained):
     assert list(cv.index) == ["Baseline"] + config.MODEL_SIMPLICITY
     assert cv.loc["Baseline", "macro_f1_mean"] < cv.loc[info["winner"], "macro_f1_mean"]
     assert set(json.loads((trained / "results" / "tuned_params.json").read_text())) == {
-        "Logistic Regression", "KNN", "Random Forest", "Soft Voting"}
+        "Logistic Regression", "KNN", "Random Forest"}
 
 
 def test_main_saved_models_work(trained):
@@ -115,14 +115,14 @@ def test_main_saved_models_work(trained):
 
 
 def test_select_best_model_rejects_a_model_missing_from_the_simplicity_list():
-    # Review fix: a model added to build_candidates but not to config.MODEL_SIMPLICITY must fail loudly
+    # a model that is in build_candidates but not in config.MODEL_SIMPLICITY must raise an error
     table = _table({"Logistic Regression": (0.70, 0.02), "Decision Tree": (0.90, 0.02)})
     with pytest.raises(ValueError, match="MODEL_SIMPLICITY"):
         select_best_model(table)
 
 
 def test_main_explains_how_the_winner_was_chosen(capsys, trained):
-    # capsys is listed first so it is already recording while the `trained` fixture runs main()
+    # capsys comes first so it records while the trained fixture runs main()
     out = capsys.readouterr().out
     winner = json.loads((trained / "models" / "model_info.json").read_text())["winner"]
 

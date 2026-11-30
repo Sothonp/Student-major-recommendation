@@ -1,14 +1,14 @@
-"""Step 8: predict. Turn one student's answers into 2 suggested tracks and the reasons why.
+"""Step 8: predict. Turn one student's answers into 2 suggested tracks and the reasons.
 
 Owner: Thailong. The web app calls the three public functions here.
 
-How the reasons work (SHAP): for each of the 18 questions, SHAP asks "how much did this
-answer push the result toward this track, compared with an average student?". The 3 answers
-that pushed the most become the reasons.
+Reasons (SHAP): for each of the 18 questions, SHAP checks how much that answer pushed the
+result toward a track, compared with an average student. The 3 strongest answers become
+the reasons.
 
-SHAP cannot do arithmetic on text, so (found by testing) scenario answers are turned into
-option numbers for SHAP and turned back into text before the model sees them. The explainer
-is the Permutation explainer, which works for any model; it takes about 0.1 second.
+SHAP cannot do math on text, so scenario answers are turned into option numbers for SHAP
+and turned back into text before the model sees them. We use the Permutation explainer
+because it works with any model and takes about 0.1 second.
 """
 import json
 
@@ -19,7 +19,7 @@ import shap
 
 from pipeline import config
 
-SHAP_EVALS = 300   # how many model calls SHAP may use per explanation (more = steadier)
+SHAP_EVALS = 300   # model calls SHAP may use per explanation (more is steadier)
 
 
 def _to_frame(answers):
@@ -48,9 +48,9 @@ def _decode(numbers):
 
 
 def load_artifacts():
-    """Load the saved model, the sample of past students for SHAP, and the model info.
+    """Load the saved model, the background students for SHAP and the model info.
 
-    Raises FileNotFoundError (naming step 5) if the model has not been trained yet.
+    Raises FileNotFoundError (naming step 5) if the model is not trained yet.
     """
     files = {
         "model": config.MODELS_DIR / "best_model.joblib",
@@ -72,7 +72,7 @@ def load_artifacts():
 def predict_top2(model, answers):
     """Return the two most likely tracks as [(track, probability), (track, probability)].
 
-    answers is a dict with the keys q1..q18 (ratings as whole numbers 1-5, scenarios as text).
+    answers is a dict with keys q1..q18 (ratings are whole numbers 1-5, scenarios are text).
     The highest probability comes first.
     """
     probabilities = model.predict_proba(_to_frame(answers))[0]
@@ -99,8 +99,8 @@ def explain_prediction(model, background, answers, track, n_reasons=3):
     for i in strongest:
         q = config.QUESTION_COLS[i]
         if q in config.RATING_COLS:
-            # a low rating can push toward a track too (little interest in software points
-            # toward Networking); "only" makes that read as a reason, not a contradiction
+            # a low rating can also push toward a track (low software interest points to
+            # Networking), so we add "only" to make it read as a reason
             only = "only " if int(answers[q]) <= 2 else ""
             reasons.append(f'You rated "{config.RATING_LABELS[q]}" {only}{answers[q]} out of 5.')
         else:

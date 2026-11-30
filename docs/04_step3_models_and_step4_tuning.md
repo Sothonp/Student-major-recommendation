@@ -4,7 +4,7 @@
 
 ## What these files do
 
-Step 3 creates the models. Step 4 finds each model's best settings and builds the voting team.
+Step 3 creates the models. Step 4 finds each model's best settings.
 
 ## The models in plain words
 
@@ -12,7 +12,6 @@ Step 3 creates the models. Step 4 finds each model's best settings and builds th
 - **Logistic Regression** gives each answer a weight toward each track and adds them up.
 - **KNN** (K nearest neighbors) finds the K most similar students and lets them vote.
 - **Random Forest** is many yes/no decision trees that vote.
-- **Soft voting** averages the probabilities of the three tuned models above.
 
 Logistic Regression and Random Forest use `class_weight="balanced"` so the small Cybersecurity
 group is not ignored. KNN has no such option.
@@ -23,8 +22,7 @@ group is not ignored. KNN has no such option.
   models, each wrapped in a pipeline with the step-2 preprocessing.
 - **`tune_candidates(candidates, X_train, y_train)`** (step 4) does the tuning. For each model it
   tries every combination of its settings ("grid search"), scores each with 5-fold cross-
-  validation on the 205 practice students, and keeps the combination with the best macro F1. Then it
-  builds the voting team from the 3 tuned models.
+  validation on the 205 practice students, and keeps the combination with the best macro F1.
 
 ## What was tuned and what won (real run)
 
@@ -44,8 +42,10 @@ group is not ignored. KNN has no such option.
    settings after seeing them would inflate the result.
 4. **Why macro F1 for tuning?** It gives each track equal weight, so the model cannot win by ignoring
    Cybersecurity (see `10_metrics_explained.md`).
-5. **What does soft voting mean?** Each of the three models gives probabilities for the 4 tracks. We
-   average them and pick the highest. "Hard" voting would only count each model's single choice.
+5. **Why only three models?** They are three common models of different kinds: one adds up weights
+   (Logistic Regression), one looks at similar students (KNN) and one uses many decision trees (Random
+   Forest). With 205 training students a bigger or more complex model is not expected to help, and the
+   three score almost the same.
 
 ## Your one change
 

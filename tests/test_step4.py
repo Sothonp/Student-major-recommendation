@@ -1,4 +1,3 @@
-import numpy as np
 import pytest
 
 from pipeline import config
@@ -25,8 +24,8 @@ def tuned(fake_split):
     return tune_candidates(_three_untuned_models(), X_train, y_train, param_grids=TINY_GRIDS)
 
 
-def test_tune_returns_four_entries_in_order(tuned):
-    assert list(tuned) == SINGLE_MODELS + ["Soft Voting"]
+def test_tune_returns_three_entries_in_order(tuned):
+    assert list(tuned) == SINGLE_MODELS
     for entry in tuned.values():
         assert set(entry) == {"estimator", "best_params", "cv_macro_f1"}
 
@@ -39,20 +38,9 @@ def test_best_params_come_from_the_grid(tuned):
             assert value in TINY_GRIDS[name][key]
 
 
-def test_cv_macro_f1_is_a_score_for_single_models_only(tuned):
+def test_cv_macro_f1_is_a_score(tuned):
     for name in SINGLE_MODELS:
         assert 0.0 <= tuned[name]["cv_macro_f1"] <= 1.0
-    assert tuned["Soft Voting"]["best_params"] == {}
-    assert tuned["Soft Voting"]["cv_macro_f1"] is None
-
-
-def test_soft_voting_gives_probabilities_for_the_four_tracks(tuned, fake_split):
-    X_test = fake_split[1]
-    voting = tuned["Soft Voting"]["estimator"]
-    proba = voting.predict_proba(X_test)
-    assert proba.shape == (len(X_test), 4)
-    assert np.allclose(proba.sum(axis=1), 1.0)
-    assert list(voting.classes_) == config.TRACKS
 
 
 def test_every_estimator_is_already_fitted(tuned, fake_split):

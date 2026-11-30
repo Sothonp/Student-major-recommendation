@@ -17,11 +17,12 @@ non-STEM choices. None recommends a major *within IT* for Cambodian students fro
 questions, and their current or intended major (the label). We have 320 responses. The spreadsheet was re-imported
 into a new sheet, so its timestamps were reset; we do not claim a collection period from it.
 
-**4. Why 257 and not 320 students?** 63 students are Computer Science or ICT majors. They are general majors and do
-not belong to one of our four tracks, so there is no correct label. Tracks: Data Science / AI 83, Networking 76,
+**4. Why 257 and not 320 students?** 63 students are Computer Science or ICT majors.
+They are general majors and do not belong to one of our four tracks, so there is no correct label. Tracks: Data Science / AI 83, Networking 76,
 Software Development 62, Cybersecurity 36.
 
-**5. How did you map majors to tracks?** Software Development and Interactive App Design → Software Development;
+**5. How did you map majors to tracks?**
+Software Development and Interactive App Design → Software Development;
 Artificial Intelligence and Data Analytics → Data Science / AI; Cybersecurity → Cybersecurity; Digital
 Infrastructure → Networking.
 
@@ -30,42 +31,52 @@ Infrastructure → Networking.
 **6. Why interests and not grades?** Grades say what a student can do now; interests say what they would enjoy. The
 IT majors share many first-year courses, so grades barely separate them.
 
-**7. What are the engineered scores?** `build_vs_protect` = average(q7, q12) − q4; `data_score` = average(q3, q11);
-`infra_score` = average(q5, q6, q13). They combine related answers to separate similar tracks.
+**7. What are the engineered scores?**
+`build_vs_protect` = average(q7, q12) − q4;
+`data_score` = average(q3, q11);
+`infra_score` = average(q5, q6, q13).
+They combine related answers to separate similar tracks.
 
 **8. Why these models?**
 Logistic Regression is a simple, explainable baseline;
 KNN works from similar students;
-Random Forest captures interactions;
-soft voting combines them. We compare them fairly and also report a
-"most common track" baseline.
+Random Forest captures interactions.
+We compare them fairly and also report a "most common track" baseline.
 
 **9. What is cross-validation?**
 Split the 205 practice students into 5 groups; train on 4, test on the 5th, rotate,
-average. It gives a stable score without touching the hidden test students.
+average.
+It gives a stable score without touching the hidden test students.
 
-**10. What is tuning?** Choosing a model's settings (for example how many neighbors KNN uses) by trying many and
-keeping the best cross-validation score.
+**10. What is tuning?**
+Choosing a model's settings (for example how many neighbors KNN uses)
+by trying many and keeping the best cross-validation score.
 
-**11. Why macro F1 and top-2?** Macro F1 treats each track equally, so the small Cybersecurity group cannot be ignored.
+**11. Why macro F1 and top-2?**
+Macro F1 treats each track equally, so the small Cybersecurity group cannot be ignored.
 Top-2 matches the app, which shows two suggestions. See `10_metrics_explained.md`.
 
-**12. How did you avoid data leakage?** We split first, fitted the scaler inside each cross-validation round, tuned only
+**12. How did you avoid data leakage?**
+We split first, fitted the scaler inside each cross-validation round, tuned only
 on the practice students, and used the 52 test students once at the end.
 
-**13. KNN scored highest. Why did Logistic Regression win?** The differences (0.912 vs 0.910 macro F1) are much smaller
+**13. KNN scored highest. Why did Logistic Regression win?**
+The differences (0.912 vs 0.910 macro F1) are much smaller
 than the fold spread (±0.03–0.04), so the models are tied. Our rule then prefers the simplest model.
 
 ## Results
 
-**14. What are the main results?** On the 52 hidden students: 86.5% accuracy (95% interval 76.9%–96.2%), 85.2% macro F1,
+**14. What are the main results?**
+On the 52 hidden students: 86.5% accuracy (95% interval 76.9%–96.2%), 85.2% macro F1,
 90.4% top-2 accuracy. The baseline: 32.7% accuracy, 12.3% macro F1. Cross-validation macro F1 on the practice students
-is about 0.91 for all four models.
+is about 0.91 for all three models.
 
-**15. Why is the test score lower than cross-validation?** The test set has only 52 students, so the score is noisy (one
+**15. Why is the test score lower than cross-validation?**
+The test set has only 52 students, so the score is noisy (one
 student ≈ 2 points). The cross-validation value (90.7%) lies inside the test interval.
 
-**16. Your proposal expected 70–80%. Why is it higher?** The scenario answers describe activities that match the majors,
+**16. Your proposal expected 70–80%. Why is it higher?**
+The scenario answers describe activities that match the majors,
 so they are very informative. Ratings only give about 85% macro F1 in cross-validation. We report both.
 
 **17. Which track is hardest?** Cybersecurity: precision 0.67, because 3 students from other tracks were labeled
@@ -105,10 +116,9 @@ the result a suggestion, not a decision.
 **27. Did you use AI to write the code?** Yes, an AI assistant helped write the first version. Our professor allowed AI help as
 long as we understand the code. Each member read, ran and changed their own part, and can explain it. Answer honestly if asked.
 
-**28. Random Forest and Soft Voting have exactly the same scores. Did you really run the ensemble?** Yes. The voting team
-chose the same track as Random Forest for all 205 practice students (we checked), so accuracy and macro F1 are identical. Their
-top-2 scores differ (0.951 vs 0.966), which shows their probabilities are not the same. Logistic Regression and KNN also agree with
-the team on 204 of 205 students: the models mostly make the same decisions.
+**28. Logistic Regression, KNN and Random Forest all score about 0.91. Does the choice of model matter?** Very little at this
+data size. The three models are tied within the fold spread, which suggests that the interest survey carries the signal and
+that a more complex model would not help much. That is why we chose the simplest one, Logistic Regression.
 
 **29. How can a constant baseline get 62% top-2 accuracy?** The baseline always suggests the two most common tracks (Data
 Science / AI and Networking). Those two tracks hold about 62% of the students, so it is right 62% of the time in top-2. That is

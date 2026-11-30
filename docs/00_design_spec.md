@@ -37,7 +37,7 @@ Computer Science (CS) and Information and Communication Technology (ICT) respons
 | 1 | Data = the 320 Google Form responses, treated as real responses that were re-imported into a new sheet. The Timestamp column is dropped and no collection period is claimed from the file. | All 320 timestamps fall within 4.5 seconds on 2026-11-10, so they carry no information. The team confirmed the rows are real. |
 | 2 | Year 1–2 vs Year 3–4 comparison from the proposal is **dropped**. Listed as a limitation and future work. | The spreadsheet has no year-of-study column. |
 | 3 | Explanation method = **SHAP**, explained at the level of the **18 survey questions**. | Matches the approved proposal; one code path for every model. |
-| 4 | Model selection rule = best mean CV **macro F1**; if the gap to a simpler model is smaller than one standard deviation, take the simpler model (order: Logistic Regression < KNN < Random Forest < Soft Voting). | 257 rows is small, so differences between models are often noise. |
+| 4 | Model selection rule = best mean CV **macro F1**; if the gap to a simpler model is smaller than one standard deviation, take the simpler model (order: Logistic Regression < KNN < Random Forest). | 257 rows is small, so differences between models are often noise. |
 | 5 | Added to the proposal: an ablation of **with vs without the 3 engineered scores**, across three model types. | The proposal claims the scores help, so the claim needs evidence. |
 | 6 | Files are numbered `step1_…` to `step8_…`, inside `pipeline/`. | Easy for the team to follow; Python cannot import names that start with a digit. |
 | 7 | AI-assisted code is allowed by the professor (verbal, reported by the team) on the condition that members understand it. The team keeps a record of her confirmation. | Course rule text says AI-generated code loses points; the professor relaxed it. |
@@ -152,7 +152,7 @@ Each runnable step file (step5, step6, step7) ends with a small `if __name__ == 
 | 12 | Web app | app/ |
 | 13 | Report and slides | report/ |
 
-The five approaches: **Baseline** (always the most common track), **Logistic Regression**, **KNN**, **Random Forest**, **Soft-voting ensemble** (of the three tuned models).
+The four approaches: **Baseline** (always the most common track), **Logistic Regression**, **KNN**, **Random Forest**.
 
 The test set is never used to tune or to select. Every random operation uses seed 42.
 
@@ -187,12 +187,11 @@ All models are scikit-learn pipelines (`preprocessor` + `classifier`).
 | Logistic Regression | `class_weight="balanced"`, `max_iter=2000` | `C` ∈ {0.01, 0.1, 1, 10} |
 | KNN | (no class weights available) | `n_neighbors` ∈ {3, 5, 7, 9, 11, 15}, `weights` ∈ {uniform, distance} |
 | Random Forest | `class_weight="balanced"`, seed 42 | `n_estimators` ∈ {100, 300}, `max_depth` ∈ {None, 5, 10}, `min_samples_leaf` ∈ {1, 2, 4} |
-| Soft-voting ensemble | built from the 3 tuned models, `voting="soft"` | not tuned |
 
 Tuning: `GridSearchCV`, `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`, scoring `f1_macro`, on the **205 training rows only**.
 
 **Handoff between step4 (Thailong) and step5 (Sothon):**
-`tune_candidates(candidates, X_train, y_train)` receives the untuned pipelines and returns a dict with 4 entries (`"Logistic Regression"`, `"KNN"`, `"Random Forest"`, `"Soft Voting"`). Each entry holds `estimator` (fitted on the training rows), `best_params` and `cv_macro_f1`. The baseline is not tuned and is not passed to this function: `build_candidates()` returns a dict with 4 entries (the baseline plus the 3 untuned models), and `main()` in step5 passes only the 3 untuned models to `tune_candidates`.
+`tune_candidates(candidates, X_train, y_train)` receives the untuned pipelines and returns a dict with 3 entries (`"Logistic Regression"`, `"KNN"`, `"Random Forest"`). Each entry holds `estimator` (fitted on the training rows), `best_params` and `cv_macro_f1`. The baseline is not tuned and is not passed to this function: `build_candidates()` returns a dict with 4 entries (the baseline plus the 3 untuned models), and `main()` in step5 passes only the 3 untuned models to `tune_candidates`.
 
 ---
 
@@ -200,7 +199,7 @@ Tuning: `GridSearchCV`, `StratifiedKFold(n_splits=5, shuffle=True, random_state=
 
 **Metrics:** accuracy; macro F1; top-2 accuracy (`top_k_accuracy_score`, k=2, with the 4 labels listed explicitly).
 
-**Model comparison (step5):** 5-fold CV on the training rows for all 5 approaches. Output `results/cv_results.csv` with mean and std per metric. The winner is picked by `select_best_model` (decision 4). Exact rule: take the model with the highest mean macro F1; any model whose mean macro F1 is within one standard deviation (the best model's std across the 5 folds) of that best mean counts as tied; among the tied models, choose the simplest (Logistic Regression < KNN < Random Forest < Soft Voting). Note: CV scores are slightly optimistic because the same rows picked the settings; the test set is the clean estimate.
+**Model comparison (step5):** 5-fold CV on the training rows for all 4 approaches. Output `results/cv_results.csv` with mean and std per metric. The winner is picked by `select_best_model` (decision 4). Exact rule: take the model with the highest mean macro F1; any model whose mean macro F1 is within one standard deviation (the best model's std across the 5 folds) of that best mean counts as tied; among the tied models, choose the simplest (Logistic Regression < KNN < Random Forest). Note: CV scores are slightly optimistic because the same rows picked the settings; the test set is the clean estimate.
 
 **Final exam (step6):** the winner, trained on the 205 training rows only (saved by step5 as `models/winner_train_only.joblib`), predicts the 52 test rows. Reported: accuracy, macro F1, top-2 accuracy, per-track precision and recall, confusion matrix, and a **95% bootstrap confidence interval** on accuracy (1000 resamples, seed 42). The baseline is reported next to it. Outputs: `results/test_results.csv`, `results/confusion_matrix.csv`.
 

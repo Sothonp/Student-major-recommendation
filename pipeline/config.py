@@ -1,14 +1,14 @@
-"""Constants shared by every step. No functions here, only values.
+"""Constants used by every step. Only values, no functions.
 
-Owner: Sonika. If you change a value here, every step that reads it changes too.
+Owner: Sonika. If you change a value here, every step that uses it changes too.
 """
 from pathlib import Path
 
 # ---- run settings -----------------------------------------------------------
-SEED = 42            # every random step uses this, so results repeat exactly
-TEST_SIZE = 0.2      # 20% of students are hidden for the final exam
+SEED = 42            # same seed everywhere, so the results repeat
+TEST_SIZE = 0.2      # 20% of students are kept hidden as the test set
 N_FOLDS = 5          # 5-fold cross-validation
-TOP_K = 2            # the app shows 2 suggestions, so we also score "top 2"
+TOP_K = 2            # the app shows 2 tracks, so we also score top-2
 
 # ---- paths ------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -17,7 +17,7 @@ MODELS_DIR = PROJECT_ROOT / "models"
 RESULTS_DIR = PROJECT_ROOT / "results"
 
 # ---- tracks and majors ------------------------------------------------------
-# sorted, which is the same order scikit-learn uses for its predicted classes
+# alphabetical, the same order scikit-learn uses for classes
 TRACKS = ["Cybersecurity", "Data Science / AI", "Networking", "Software Development"]
 
 MAJOR_TO_TRACK = {
@@ -28,7 +28,7 @@ MAJOR_TO_TRACK = {
     "Cybersecurity": "Cybersecurity",
     "Digital Infrastructure": "Networking",
 }
-# these two majors do not belong to one track, so they are set aside
+# these two majors fit no single track, so we leave them out
 EXCLUDED_MAJORS = [
     "Computer Science (CS)",
     "Information and Communication Technology (ICT)",
@@ -62,7 +62,7 @@ RATING_LABELS = {
 SCENARIO_QUESTIONS = {
     "q15": "You have one semester to build a technology project. Which would you choose?",
     "q16": "You are given a large dataset containing information about students. "
-           "What would you most like to do?",
+"What would you most like to do?",
     "q17": "A company's network suddenly stops working. Which task would interest you the most?",
     "q18": "You join a technology team. Which responsibility would you most like to have?",
 }
@@ -114,10 +114,10 @@ SCENARIO_OPTIONS = {
 }
 
 # ---- modelling --------------------------------------------------------------
-# which feature groups a model may use (the ablation compares these)
+# feature groups a model can use (the ablation compares them)
 FEATURE_SETS = ("ratings", "ratings+scores", "ratings+scenarios", "all")
 
-# settings the computer tries for each model ("clf__" = the classifier step of the pipeline)
+# settings to try for each model (clf__ means the classifier step)
 PARAM_GRIDS = {
     "Logistic Regression": {"clf__C": [0.01, 0.1, 1, 10]},
     "KNN": {
@@ -131,5 +131,5 @@ PARAM_GRIDS = {
     },
 }
 
-# simplest first: used to break ties when models score about the same
-MODEL_SIMPLICITY = ["Logistic Regression", "KNN", "Random Forest", "Soft Voting"]
+# simplest first, used to break ties
+MODEL_SIMPLICITY = ["Logistic Regression", "KNN", "Random Forest"]

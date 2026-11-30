@@ -13,7 +13,7 @@ survey answers and majors are known.
 |---|---|---|---|
 | 1 | Load, clean and map the survey to 4 tracks → 257 students | `step1_preprocessing.py` | Sonika |
 | 2 | Hide 52 students for the final exam, keep 205 for practice | `step1_preprocessing.py` | Sonika |
-| 3 | Create the 4 models and the "always the most common track" baseline | `step3_models.py` | Sothon |
+| 3 | Create the 3 models and the "always the most common track" baseline | `step3_models.py` | Sothon |
 | 4 | Tune each model's settings (grid search + 5-fold) | `step4_tuning.py` | Thailong |
 | 5 | Compare all models with 5-fold cross-validation | `step5_train.py` | Sothon |
 | 6 | Pick the best model with the selection rule | `step5_train.py` | Sothon |
@@ -62,7 +62,7 @@ whole project folder without `.venv` (it includes `data/` and `models/`), create
 .venv\Scripts\python -m pipeline.step6_evaluate    # final exam + ablation
 .venv\Scripts\python -m pipeline.step7_analysis    # correlation, importance, 7 figures
 .venv\Scripts\python app\app.py                    # web app at http://127.0.0.1:5000
-.venv\Scripts\python -m pytest                     # 78 checks; run before every merge
+.venv\Scripts\python -m pytest                     # 77 checks; run before every merge
 ```
 
 New to the code? Read `13_code_tour.md` first: the big picture, the reading order and a
@@ -80,8 +80,8 @@ docs/       these documents                   report/   report and slides
 ## The results in one minute
 
 - 320 survey responses → 257 usable (CS and ICT students have no single track and are set aside).
-- On the 205 practice students, all four models score about **0.91 macro F1**; the
-  "most common track" baseline scores 0.12. The four models are statistically tied, so the
+- On the 205 practice students, all three models score about **0.91 macro F1**; the
+  "most common track" baseline scores 0.12. The three models are statistically tied, so the
   selection rule picks the simplest: **Logistic Regression**.
 - On the 52 hidden students the winner gets **86.5% accuracy** (95% interval 76.9%–96.2%),
   **85.2% macro F1** and **90.4% top-2 accuracy**. The baseline gets 32.7% accuracy.

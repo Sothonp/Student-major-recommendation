@@ -16,7 +16,7 @@ Read this first if you want to understand the whole project in 20 minutes. Then 
    │   clf  = the classifier built in step3_models.py     │
    └──────┬───────────────────────────────────────────────┘
           │
-   step4_tuning.py          try many settings per model (grid search + 5-fold) → voting team
+   step4_tuning.py          try many settings per model (grid search + 5-fold)
           │
    step5_train.py           compare all models → pick the winner → save models/ and results/
           │
@@ -37,7 +37,7 @@ Read this first if you want to understand the whole project in 20 minutes. Then 
 | 2 | `pipeline/step1_preprocessing.py` | 10 | the 4 functions run in order: load → clean → map → split |
 | 3 | `pipeline/step2_features.py` | 15 | the 3 score formulas; why the scaler sits inside the pipeline |
 | 4 | `pipeline/step3_models.py` | 5 | a dict of 4 pipelines (baseline + 3 models), each `prep` + `clf` |
-| 5 | `pipeline/step4_tuning.py` | 10 | one `GridSearchCV` per model, then `VotingClassifier` |
+| 5 | `pipeline/step4_tuning.py` | 10 | one `GridSearchCV` per model |
 | 6 | `pipeline/step5_train.py` | 15 | `main()` is the table of contents of the whole project |
 | 7 | `pipeline/step6_evaluate.py` | 15 | the final exam; the bootstrap interval; the ablation loop |
 | 8 | `pipeline/step7_analysis.py` | 10 | correlation, importance, then 7 figures one after another |
@@ -51,7 +51,7 @@ Start every file by reading the docstring at the top and the one under each func
 **`python -m pipeline.step5_train`** (`main()` in step 5 calls everything):
 1. `load_responses` → `clean_responses(verbose=True)` → `map_to_tracks` → `split_train_test` (step 1)
 2. `build_candidates` (step 3), then the baseline is set aside and fitted
-3. `tune_candidates` (step 4) tunes the 3 models and builds the voting team
+3. `tune_candidates` (step 4) tunes the 3 models
 4. `cross_validate_models`, then `_tie_group` / `select_best_model` pick the winner (step 5)
 5. the winner is refit on all 257 students and everything is saved
 

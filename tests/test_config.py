@@ -47,7 +47,7 @@ def test_rating_labels_cover_q1_to_q14():
 def test_run_settings():
     assert (config.SEED, config.TEST_SIZE, config.N_FOLDS, config.TOP_K) == (42, 0.2, 5, 2)
     assert config.FEATURE_SETS == ("ratings", "ratings+scores", "ratings+scenarios", "all")
-    assert config.MODEL_SIMPLICITY == ["Logistic Regression", "KNN", "Random Forest", "Soft Voting"]
+    assert config.MODEL_SIMPLICITY == ["Logistic Regression", "KNN", "Random Forest"]
     assert config.DATA_PATH.name == "Student Major Recommendation (Responses).xlsx"
 
 

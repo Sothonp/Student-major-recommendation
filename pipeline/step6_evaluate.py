@@ -1,4 +1,4 @@
-"""Step 6: evaluate. The final exam on the hidden test students, plus the ablation experiments.
+"""Step 6: evaluate. The final exam on the test students, plus the ablation.
 
 Owner: Sothon. Run it with:  python -m pipeline.step6_evaluate   (after step 5)
 """
@@ -32,7 +32,7 @@ def _score(model, X, y):
     """Accuracy, macro F1, top-2 accuracy and a 95% bootstrap interval for accuracy."""
     predicted = model.predict(X)
     correct = (predicted == y).to_numpy()
-    # bootstrap: re-draw the students with replacement 1000 times and see how accuracy moves
+    # bootstrap: resample the students 1000 times and see how much accuracy changes
     rng = np.random.default_rng(config.SEED)
     draws = rng.integers(0, len(correct), size=(N_BOOTSTRAP, len(correct)))
     low, high = np.percentile(correct[draws].mean(axis=1), [2.5, 97.5])
@@ -46,7 +46,7 @@ def _score(model, X, y):
 
 
 def evaluate_on_test(model, X_test, y_test, baseline_model=None):
-    """Score the model once on the hidden test students.
+    """Score the model once on the test students.
 
     Returns a dict with:
       "metrics"   one row per model ("model", and "baseline" if given)
@@ -80,10 +80,10 @@ def evaluate_on_test(model, X_test, y_test, baseline_model=None):
 
 
 def run_ablation(X_train, y_train, best_params):
-    """Check which question groups help, using 5-fold cross-validation on the training students.
+    """Test which question groups help, with 5-fold cross-validation on the training students.
 
-    Each of the 3 single models (with its tuned settings from best_params) is tried on
-    4 feature sets: ratings only, ratings + scores, ratings + scenarios, and all.
+    Each of the 3 models (with its tuned settings from best_params) runs on 4 feature sets:
+    ratings only, ratings + scores, ratings + scenarios, and all.
     Returns 12 rows: model, feature_set, accuracy_mean, macro_f1_mean, macro_f1_std.
     """
     folds = StratifiedKFold(n_splits=config.N_FOLDS, shuffle=True, random_state=config.SEED)
