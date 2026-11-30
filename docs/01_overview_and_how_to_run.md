@@ -38,7 +38,22 @@ py -3.14 -m venv .venv
 ```
 
 Put the survey spreadsheet at `data/Student Major Recommendation (Responses).xlsx`.
-It is not in GitHub because it holds student answers.
+It is not in GitHub because it holds student answers. The `models/` folder is not in GitHub either; step 5 creates it.
+
+**On a Mac or Linux laptop** the commands are different: the folder is `.venv/bin`, not `.venv\Scripts`, and paths use
+`/`. Typing a backslash in the Mac terminal gives `command not found: .venvScriptspython`.
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+After `source .venv/bin/activate`, write `python` instead of `.venv\Scripts\python` in every command below, and
+`app/app.py` instead of `app\app.py`.
+
+Never copy a `.venv` folder to another laptop (it only works on the computer that made it). To skip training, copy the
+whole project folder without `.venv` (it includes `data/` and `models/`), create the environment as above, and start the app.
 
 ## Run it (from the project folder)
 
