@@ -141,8 +141,8 @@ Each runnable step file (step5, step6, step7) ends with a small `if __name__ == 
 | 1 | Load, clean, map to 4 tracks → 257 records | step1 |
 | 2 | Stratified split: 205 train / 52 test (seed 42) | step1 |
 | 3 | Create the baseline and the 3 untuned models | step3 |
-| 4 | Tune each model's settings (grid search, stratified 5-fold, macro F1) and build the voting ensemble from the 3 tuned models | step4 |
-| 5 | 5-fold cross-validation of all 5 approaches → accuracy, macro F1, top-2 (mean ± std) | step5 |
+| 4 | Tune each model's settings (grid search, stratified 5-fold, macro F1) | step4 |
+| 5 | 5-fold cross-validation of all 4 approaches → accuracy, macro F1, top-2 (mean ± std) | step5 |
 | 6 | Select the best model by the rule in decision 4 | step5 |
 | 7 | Evaluate once on the 52 hidden students | step6 |
 | 8 | Ablation experiments | step6 |
@@ -260,7 +260,7 @@ Output `results/ablation.csv`. This answers: do scenario questions help, and do 
 | step2 | `add_interest_scores(X)` | add the 3 engineered scores | Thailong |
 | step2 | `build_preprocessor(feature_set)` | scores + scaler + one-hot; `feature_set` ∈ {ratings, ratings+scores, ratings+scenarios, all} | Thailong (Sothon co-owns) |
 | step3 | `build_candidates()` | baseline + 3 untuned model pipelines | Sothon |
-| step4 | `tune_candidates(candidates, X_train, y_train)` | grid search each model, build the voting ensemble | Thailong |
+| step4 | `tune_candidates(candidates, X_train, y_train)` | grid search each model | Thailong |
 | step5 | `main()` | run steps 1–4, compare, select, refit, save | Sothon |
 | step5 | `cross_validate_models(models, X_train, y_train)` | 5-fold scores table | Sothon |
 | step5 | `select_best_model(cv_table)` | apply the selection rule | Sothon |
@@ -294,7 +294,7 @@ Tests use small fake data built in `tests/conftest.py`. They never touch the rea
 
 - step1: the track map drops CS/ICT; cleaning removes missing or out-of-range ratings; the split keeps track proportions and the seed gives the same split twice.
 - step2: the scores are exactly right on a hand-made row; the preprocessor outputs 43 columns for `all` and the right counts for the other feature sets; unseen scenario values do not crash.
-- step4: `tune_candidates` returns 4 entries, each with `best_params` and `cv_macro_f1` (tiny grid).
+- step4: `tune_candidates` returns 3 entries, each with `best_params` and `cv_macro_f1` (tiny grid).
 - step5: `select_best_model` picks the simpler model inside one standard deviation, and the better model outside it.
 - step8: `predict_top2` returns 2 items, highest first, with probabilities between 0 and 1; `explain_prediction` returns 3 strings.
 - app: `validate_answers` rejects missing, out-of-range and unknown answers; `GET /` returns 200.
