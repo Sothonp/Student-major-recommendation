@@ -2,6 +2,8 @@
 
 Owner: Rachana. Run it with:  python -m pipeline.step7_analysis   (after steps 5 and 6)
 """
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")  # draw to files, no window needed
@@ -124,15 +126,15 @@ def _plot_model_comparison(cv, path):
         plt.close(fig)
 
 
-def plot_results():
+def plot_results(figures_dir=None):
     """Draw the seven report figures from the saved results files and return their paths.
 
     Reads from config.RESULTS_DIR: class_balance, cv_results, confusion_matrix,
     correlation, feature_importance, ablation and per_track CSV files.
-    Saves the PNGs in results/figures/.
+    Saves the PNGs in results/figures/, or in figures_dir (a folder path) if one is given.
     """
     results = config.RESULTS_DIR
-    figures = results / "figures"
+    figures = results / "figures" if figures_dir is None else Path(figures_dir)
     figures.mkdir(parents=True, exist_ok=True)
     paths = []
 

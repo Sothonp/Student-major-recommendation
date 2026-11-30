@@ -1,9 +1,9 @@
 """Draw the slide-4 figure: the dataset, from survey responses to the four IT tracks.
 
-Run from the project folder:  .venv/Scripts/python report/make_slide4_figure.py
+Run from the project folder:  .venv/Scripts/python graphs/make_slide4_figure.py
 It reads results/class_balance.csv (made by step 6, students per track) and results/per_track.csv
 (its support column is the number of test students per track), so the numbers on the picture are
-always the real ones. It saves report/slide4_dataset.png.
+always the real ones. It saves graphs/result/slide4_dataset.png.
 """
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -11,7 +11,7 @@ from matplotlib.patches import Rectangle
 
 from make_slide9_figure import BORDER, INK, INK_2, ROOT, SURFACE, box   # same look as the other figures
 
-OUT = ROOT / "report" / "slide4_dataset.png"
+OUT = ROOT / "graphs" / "result" / "slide4_dataset.png"
 TOTAL_RESPONSES = 320                       # rows in the Google Form sheet (step 1 log, docs/02_step1_preprocessing.md)
 BLUE, ORANGE, GRAY = "#2a78d6", "#eb6834", "#a3a19a"   # training, testing, and the neutral tiles
 
@@ -106,6 +106,7 @@ def main():
         ax.text(0.6, card_y + 0.3, f"Training and tuning use only the {n_train} blue responses; "
                 f"the {n_test} orange ones stay hidden for the final exam.", fontsize=10, color=INK_2, va="center")
 
+        OUT.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(OUT, dpi=200, facecolor="white")
         plt.close(fig)
     print("saved", OUT)

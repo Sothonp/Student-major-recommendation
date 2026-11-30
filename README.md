@@ -25,6 +25,7 @@ py -3.14 -m venv .venv
 .venv\Scripts\python -m pipeline.step5_train       # tune, compare, pick the winner, save models
 .venv\Scripts\python -m pipeline.step6_evaluate    # final exam + ablation
 .venv\Scripts\python -m pipeline.step7_analysis    # correlation, importance, figures
+.venv\Scripts\python graphs\make_all.py            # redraw every result graph into graphs\result
 .venv\Scripts\python app\app.py                    # web app: http://127.0.0.1:5000
 .venv\Scripts\python -m pytest                     # automatic checks
 ```
@@ -39,6 +40,7 @@ python -m pip install -r requirements.txt
 python -m pipeline.step5_train       # tune, compare, pick the winner, save models
 python -m pipeline.step6_evaluate    # final exam + ablation
 python -m pipeline.step7_analysis    # correlation, importance, figures
+python graphs/make_all.py            # redraw every result graph into graphs/result
 python app/app.py                    # web app: http://127.0.0.1:5000
 python -m pytest                     # automatic checks
 ```
@@ -55,6 +57,7 @@ then create the environment as above and start the web app.
 | `app/` | Flask web app |
 | `tests/` | automatic checks (fake data only) |
 | `results/` | result tables (CSV) and figures |
+| `graphs/` | scripts that draw the result graphs for the slides and report; the pictures are saved in `graphs/result/` |
 | `docs/` | design spec, one walkthrough per file, metrics guide, Q&A sheet, git guide |
 | `report/` | report and slides drafts |
 

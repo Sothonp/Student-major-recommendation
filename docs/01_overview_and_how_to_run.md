@@ -61,6 +61,7 @@ whole project folder without `.venv` (it includes `data/` and `models/`), create
 .venv\Scripts\python -m pipeline.step5_train       # steps 1-4: tune, compare, pick the winner, save models
 .venv\Scripts\python -m pipeline.step6_evaluate    # final exam + ablation
 .venv\Scripts\python -m pipeline.step7_analysis    # correlation, importance, 7 figures
+.venv\Scripts\python graphs\make_all.py            # redraw all 12 result graphs into graphs\result
 .venv\Scripts\python app\app.py                    # web app at http://127.0.0.1:5000
 .venv\Scripts\python -m pytest                     # 77 checks; run before every merge
 ```
@@ -75,6 +76,7 @@ data/       the survey (not in GitHub)        models/   saved models (not in Git
 pipeline/   steps 1-8 + config                results/  tables (CSV) and figures/ (PNG)
 app/        the web app                       tests/    automatic checks
 docs/       these documents                   report/   report and slides
+graphs/     scripts that draw the result graphs; the pictures go in graphs/result/
 ```
 
 ## The results in one minute

@@ -1,15 +1,15 @@
 """Draw the slide-10 summary figure: which groups of questions improve the model.
 
-Run from the project folder:  .venv/Scripts/python report/make_slide10_figure.py
+Run from the project folder:  .venv/Scripts/python graphs/make_slide10_figure.py
 It reads results/ablation.csv, results/feature_importance.csv and results/cv_results.csv (made by
-steps 5-7), so the numbers on the picture are always the real ones. It saves report/slide10_ablation.png.
+steps 5-7), so the numbers on the picture are always the real ones. It saves graphs/result/slide10_ablation.png.
 """
 import matplotlib.pyplot as plt
 import pandas as pd
 
 from make_slide9_figure import BORDER, INK, INK_2, ROOT, SURFACE, box   # same look as the slide-9 figure
 
-OUT = ROOT / "report" / "slide10_ablation.png"
+OUT = ROOT / "graphs" / "result" / "slide10_ablation.png"
 SCENARIO_QUESTIONS = {"q15", "q16", "q17", "q18"}    # config.SCENARIO_COLS
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # same palette slots as the other figures
 
@@ -81,6 +81,7 @@ def main():
                 f"The 4 scenario questions hold {scenario_share:.0%} of the Random Forest importance.",
                 fontsize=10.5, color=INK_2, va="center")
 
+        OUT.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(OUT, dpi=200, facecolor="white")
         plt.close(fig)
     print("saved", OUT)

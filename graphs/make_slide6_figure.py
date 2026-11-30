@@ -1,8 +1,8 @@
 """Draw the slide-6 figure: the four models and how GridSearchCV tunes them.
 
-Run from the project folder:  .venv/Scripts/python report/make_slide6_figure.py
+Run from the project folder:  .venv/Scripts/python graphs/make_slide6_figure.py
 It reads the settings that are searched from pipeline/config.py (PARAM_GRIDS), so the picture always
-matches the code. It saves report/slide6_models_tuning.png.
+matches the code. It saves graphs/result/slide6_models_tuning.png.
 """
 import math
 import sys
@@ -14,7 +14,7 @@ from make_slide9_figure import BORDER, INK, INK_2, ROOT, SURFACE, box   # same l
 sys.path.insert(0, str(ROOT))
 from pipeline import config   # noqa: E402  (needs the project folder on the path)
 
-OUT = ROOT / "report" / "slide6_models_tuning.png"
+OUT = ROOT / "graphs" / "result" / "slide6_models_tuning.png"
 BLUE, GRAY = "#2a78d6", "#a3a19a"   # tuned by GridSearchCV, reference
 
 NAMES = {"C": "C", "n_neighbors": "neighbors", "weights": "weights",
@@ -120,6 +120,7 @@ def main():
         ax.text(0.55, 0.45, "Macro F1 is each track's F1 score averaged, so small tracks count as much as big ones.",
                 fontsize=9.5, color=INK_2, va="center")
 
+        OUT.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(OUT, dpi=200, facecolor="white")
         plt.close(fig)
     print("saved", OUT)
