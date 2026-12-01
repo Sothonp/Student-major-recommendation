@@ -37,8 +37,8 @@ py -3.14 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-Put the survey spreadsheet at `data/Student Major Recommendation (Responses).xlsx`.
-It is not in GitHub because it holds student answers. The `models/` folder is not in GitHub either; step 5 creates it.
+The survey spreadsheet is included at `data/Student Major Recommendation (Responses).xlsx`.
+The `models/` folder is not in GitHub; step 5 creates it.
 
 **On a Mac or Linux laptop** the commands are different: the folder is `.venv/bin`, not `.venv\Scripts`, and paths use
 `/`. Typing a backslash in the Mac terminal gives `command not found: .venvScriptspython`.
@@ -61,7 +61,7 @@ whole project folder without `.venv` (it includes `data/` and `models/`), create
 .venv\Scripts\python -m pipeline.step5_train       # steps 1-4: tune, compare, pick the winner, save models
 .venv\Scripts\python -m pipeline.step6_evaluate    # final exam + ablation
 .venv\Scripts\python -m pipeline.step7_analysis    # correlation, importance, 7 figures
-.venv\Scripts\python graphs\make_all.py            # redraw all 12 result graphs into graphs\result
+.venv\Scripts\python graphs\make_all.py            # redraw all 13 result graphs into graphs\result
 .venv\Scripts\python app\app.py                    # web app at http://127.0.0.1:5000
 .venv\Scripts\python -m pytest                     # 77 checks; run before every merge
 ```
@@ -72,7 +72,7 @@ New to the code? Read `13_code_tour.md` first: the big picture, the reading orde
 ## Folder map
 
 ```
-data/       the survey (not in GitHub)        models/   saved models (not in GitHub)
+data/       the survey                        models/   saved models (not in GitHub)
 pipeline/   steps 1-8 + config                results/  tables (CSV) and figures/ (PNG)
 app/        the web app                       tests/    automatic checks
 docs/       these documents                   report/   report and slides
